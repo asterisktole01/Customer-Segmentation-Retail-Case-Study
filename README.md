@@ -6,7 +6,7 @@ This project analyzes two years of household-level retail transaction data to so
 
 Using an end-to-end data pipeline in Databricks, I ingested over 2.6 million transaction records, engineered features, and built a dynamic RFM (Recency, Frequency, Monetary) Segmentation model. The final output is an interactive dashboard that provides actionable insights for the marketing and sales teams.
 
-## 🎯 Business Objectives
+## Business Objectives
 
 * **Segment the Customer Base:** Move beyond basic demographics to behavioral segmentation using RFM analysis.
 * **Profile Key Segments:** Understand what categories high-value customers buy and how they interact with the store.
