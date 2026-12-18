@@ -6,6 +6,28 @@ This project analyzes two years of household-level retail transaction data to so
 
 Using an end-to-end data pipeline in Databricks, I ingested over 2.6 million transaction records, engineered features, and built a dynamic RFM (Recency, Frequency, Monetary) Segmentation model. The final output is an interactive dashboard that provides actionable insights for the marketing and sales teams.
 
+## Roadmap: From Case Study to AI-Enabled Analytics Platform
+
+> **Status: planned, not yet built.** Sections below this roadmap describe the completed Databricks/Power BI analysis. See [PLAN.md](PLAN.md) for details and [AGENTS.md](AGENTS.md) for the human-approval working rules used to build it with Antigravity IDE.
+
+| Capability | What it adds | Phase |
+|---|---|---|
+| **Update the data** | Upload CRM/Airtable (HubSpot Free, Airtable Free) CSV exports → schema mapping → data-quality gate (pass/quarantine) → Bronze→Silver→Gold refresh with run log | 1-2 |
+| **Talk to the data** | Gemini-powered text-to-SQL chat in Streamlit over Gold tables, protected by a read-only SQL guard and PII masking | 3-4 |
+| **Performance reporting** | Power BI semantic model (DAX) + "Ops & Impact" page using measured metrics: refresh time, DQ issues caught, eval accuracy | 5 |
+| **Governance & documentation** | Data dictionary, DQ rules, security, monitoring, runbook, scalability notes, CI | 6 |
+
+```mermaid
+flowchart LR
+  A[HubSpot / Airtable / dunnhumby CSV] --> B[Upload & Validate]
+  B -->|DQ gate| D[Bronze] --> E[Silver] --> F[Gold: RFM + KPIs]
+  B -->|fail| Q[Quarantine report]
+  F --> G[Power BI]
+  F --> H[Guarded text-to-SQL] --> I[Streamlit Chat]
+```
+
+**Development principle:** agentic, not vibe-coded. Every phase passes plan, design, diff and exit approval gates, and all reported metrics come from logged runs.
+
 ## Business Objectives
 
 * **Segment the Customer Base:** Move beyond basic demographics to behavioral segmentation using RFM analysis.
